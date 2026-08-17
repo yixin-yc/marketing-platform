@@ -1,0 +1,64 @@
+spring:
+  main:
+    allow-bean-definition-overriding: true
+  application:
+    name: gateway-module
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+        namespace: xinghan
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: activity-service
+          uri: lb://activity-service
+          predicates:
+            - Path=/activity-service/**
+          filters:
+            - StripPrefix=1
+        - id: coupon-service
+          uri: lb://coupon-service
+          predicates:
+            - Path=/coupon-service/**
+          filters:
+            - StripPrefix=1
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/user-service/**
+          filters:
+            - StripPrefix=1
+        - id: point-service
+          uri: lb://point-service
+          predicates:
+            - Path=/point-service/**
+          filters:
+            - StripPrefix=1
+    sentinel:
+      transport:
+        dashboard: localhost:8080
+        port: 8719
+      filter:
+        enabled: true
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password:
+      database: 0
+      lettuce:
+        pool:
+          max-active: 20
+          max-idle: 10
+          min-idle: 5
+
+server:
+  port: 8086
+
+logging:
+  level:
+    com.xinghan: DEBUG

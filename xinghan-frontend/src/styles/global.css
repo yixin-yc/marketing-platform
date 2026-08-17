@@ -1,0 +1,102 @@
+/* 全局样式 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif;
+  background: #f0f2f5;
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c7cd;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8aeb4;
+}
+
+/* 通用卡片样式 */
+.el-card {
+  border-radius: 12px !important;
+}
+
+.el-card .el-card__header {
+  border-bottom: 1px solid #f0f2f5;
+  padding: 16px 20px;
+}
+
+.el-card .el-card__body {
+  padding: 20px;
+}
+
+/* 表格样式优化 */
+.el-table {
+  border-radius: 8px !important;
+}
+
+.el-table th.el-table__cell {
+  background: #f5f7fa !important;
+}
+
+/* 按钮样式优化 */
+.el-button {
+  border-radius: 6px !important;
+}
+
+.el-button--primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  border: none !important;
+}
+
+.el-button--primary:hover {
+  opacity: 0.9 !important;
+}
+
+/* 表单样式优化 */
+.el-form-item {
+  margin-bottom: 22px;
+}
+
+.el-input__wrapper {
+  border-radius: 8px !important;
+}
+
+.el-textarea__inner {
+  border-radius: 8px !important;
+}
+
+/* 标签样式 */
+.el-tag {
+  border-radius: 12px !important;
+  padding: 0 12px !important;
+  height: 28px !important;
+  line-height: 28px !important;
+}
+
+/* 分页样式优化 */
+.el-pagination {
+  padding: 10px 0;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .el-card .el-card__body {
+    padding: 16px;
+  }
+}
